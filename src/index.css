@@ -469,6 +469,7 @@ header.scrolled {
 
 .panel-tag {
   position: absolute;
+  z-index: 2;
   top: -14px;
   left: 18px;
   background: var(--brand-black);
