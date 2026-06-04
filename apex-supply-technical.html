@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX Supply and Technical Services Ltd — Industrial Supply, Engineering & Technical Services</title>
+<meta name="description" content="APEX Supply and Technical Services Ltd delivers industrial supply, engineering solutions, technical services, procurement, construction, logistics and facility management across Nigeria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A0D12;
+    --ink-2:#10141C;
+    --ink-3:#1A2029;
+    --blue:#1B4FE5;
+    --blue-deep:#0E2C82;
+    --blue-light:#6E92FF;
+    --grey:#5C6471;
+    --grey-2:#8A93A1;
+    --line:#E2E5EA;
+    --bg:#F4F5F7;
+    --bg-2:#ECEEF2;
+    --white:#FFFFFF;
+    --amber:#FFB200;
+    --maxw:1280px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:'IBM Plex Sans',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Archivo',sans-serif;line-height:1.05;letter-spacing:-.02em}
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%;display:block}
+  ::selection{background:var(--blue);color:#fff}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+  .mono{font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:500}
+
+  /* eyebrow / section label */
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    color:var(--blue);font-family:'IBM Plex Mono',monospace;
+    text-transform:uppercase;letter-spacing:.24em;font-size:.74rem;font-weight:600;
+  }
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--blue);display:inline-block}
+
+  /* hazard stripe accent */
+  .hazard{
+    height:6px;width:100%;
+    background:repeating-linear-gradient(45deg,var(--amber) 0 14px,var(--ink) 14px 28px);
+  }
+
+  /* ---------------- HEADER ---------------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    transition:background .35s var(--ease),box-shadow .35s var(--ease),padding .35s var(--ease);
+    padding:20px 0;
+  }
+  header.scrolled{
+    background:rgba(10,13,18,.92);backdrop-filter:blur(14px);
+    box-shadow:0 1px 0 rgba(255,255,255,.06);padding:12px 0;
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:14px;color:#fff}
+  .brand .mark{
+    width:42px;height:42px;flex:none;position:relative;
+    background:var(--blue);display:grid;place-items:center;
+    clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%);
+  }
+  .brand .mark svg{width:24px;height:24px}
+  .brand .name{font-family:'Archivo',sans-serif;font-weight:800;font-size:.98rem;letter-spacing:.01em;line-height:1.05}
+  .brand .name span{display:block;font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:.6rem;letter-spacing:.28em;color:var(--blue-light);text-transform:uppercase;margin-top:3px}
+
+  .menu{display:flex;align-items:center;gap:34px}
+  .menu a{
+    color:rgba(255,255,255,.78);font-size:.86rem;font-weight:500;letter-spacing:.01em;
+    position:relative;padding:4px 0;transition:color .25s;
+  }
+  .menu a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--blue);transition:width .3s var(--ease)}
+  .menu a:hover{color:#fff}
+  .menu a:hover::after{width:100%}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;font-family:'IBM Plex Sans',sans-serif;
+    font-weight:600;font-size:.86rem;letter-spacing:.01em;padding:13px 24px;cursor:pointer;border:none;
+    transition:transform .2s var(--ease),background .25s,color .25s,box-shadow .25s;
+    clip-path:polygon(0 0,100% 0,100% 70%,calc(100% - 12px) 100%,0 100%);
+  }
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:#163FBF;transform:translateY(-2px);box-shadow:0 10px 30px -10px rgba(27,79,229,.7)}
+  .btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+  .btn-ghost:hover{box-shadow:inset 0 0 0 1.5px #fff;transform:translateY(-2px)}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{background:var(--blue);transform:translateY(-2px)}
+  .btn-lg{padding:17px 30px;font-size:.92rem}
+
+  .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+  .hamburger span{width:26px;height:2px;background:#fff;transition:.3s var(--ease)}
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamburger.open span:nth-child(2){opacity:0}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* ---------------- HERO ---------------- */
+  .hero{
+    position:relative;background:var(--ink);color:#fff;overflow:hidden;
+    padding:190px 0 110px;
+  }
+  .hero::before{ /* blueprint grid */
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(110,146,255,.07) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(110,146,255,.07) 1px,transparent 1px);
+    background-size:54px 54px;
+    mask-image:radial-gradient(ellipse 90% 80% at 70% 20%,#000 35%,transparent 80%);
+  }
+  .hero::after{ /* glow */
+    content:"";position:absolute;top:-20%;right:-10%;width:780px;height:780px;
+    background:radial-gradient(circle,rgba(27,79,229,.34),transparent 62%);filter:blur(20px);
+  }
+  .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.55fr 1fr;gap:60px;align-items:center}
+  .hero h1{
+    font-size:clamp(2.6rem,5.6vw,5rem);font-weight:800;margin:26px 0 24px;
+    text-transform:uppercase;letter-spacing:-.025em;
+  }
+  .hero h1 em{font-style:normal;color:var(--blue-light);position:relative}
+  .hero p.lead{font-size:1.12rem;color:rgba(255,255,255,.74);max-width:620px;font-weight:300;margin-bottom:36px}
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+
+  .hero-panel{position:relative}
+  .hero-stats{
+    border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.025);
+    padding:6px;backdrop-filter:blur(4px);
+  }
+  .hero-stats .row{display:flex;align-items:center;gap:14px;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .hero-stats .row:last-child{border-bottom:none}
+  .hero-stats .tick{
+    width:30px;height:30px;flex:none;display:grid;place-items:center;
+    background:rgba(27,79,229,.18);color:var(--blue-light);
+  }
+  .hero-stats .tick svg{width:16px;height:16px}
+  .hero-stats .row span{font-size:.92rem;font-weight:500;color:rgba(255,255,255,.92)}
+  .panel-tag{
+    position:absolute;top:-14px;left:18px;background:var(--amber);color:var(--ink);
+    font-family:'IBM Plex Mono',monospace;font-size:.62rem;font-weight:600;letter-spacing:.22em;
+    padding:5px 12px;text-transform:uppercase;
+  }
+
+  .hero-marquee{
+    position:relative;z-index:2;margin-top:74px;border-top:1px solid rgba(255,255,255,.12);
+    border-bottom:1px solid rgba(255,255,255,.12);overflow:hidden;
+  }
+  .marquee-track{display:flex;gap:54px;white-space:nowrap;padding:18px 0;animation:scroll 26s linear infinite}
+  .marquee-track span{font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5);display:inline-flex;align-items:center;gap:54px}
+  .marquee-track span::after{content:"◆";color:var(--blue);font-size:.6rem}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------------- SECTION SHELL ---------------- */
+  section{position:relative}
+  .sec{padding:120px 0}
+  .sec-head{max-width:760px;margin-bottom:62px}
+  .sec-head h2{font-size:clamp(2rem,3.6vw,3.1rem);font-weight:800;text-transform:uppercase;margin:20px 0 0}
+  .sec-num{font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:.2em;color:var(--grey-2)}
+
+  /* ---------------- ABOUT ---------------- */
+  .about{background:var(--white)}
+  .about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+  .about-visual{position:relative;aspect-ratio:1/1.05;background:var(--ink);overflow:hidden}
+  .about-visual::before{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(110,146,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(110,146,255,.12) 1px,transparent 1px);
+    background-size:40px 40px;
+  }
+  .about-visual .core{
+    position:absolute;inset:0;display:grid;place-items:center;
+  }
+  .about-visual .core svg{width:62%;height:62%;opacity:.9}
+  .about-visual .badge{
+    position:absolute;bottom:0;left:0;right:0;background:var(--blue);color:#fff;
+    padding:26px 28px;display:flex;gap:26px;
+  }
+  .about-visual .badge .b{flex:1}
+  .about-visual .badge .n{font-family:'Archivo',sans-serif;font-weight:800;font-size:2.1rem;line-height:1}
+  .about-visual .badge .l{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-top:6px}
+  .about-text p{color:var(--grey);font-size:1.04rem;margin-bottom:20px}
+  .about-text p strong{color:var(--ink);font-weight:600}
+  .about-points{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+  .about-points .chip{
+    font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+    padding:9px 15px;background:var(--bg);color:var(--ink);border-left:2px solid var(--blue);
+  }
+
+  /* ---------------- SERVICES ---------------- */
+  .services{background:var(--bg)}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .svc{background:var(--white);padding:38px 32px;position:relative;transition:background .3s var(--ease),transform .3s var(--ease)}
+  .svc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue);transform:scaleY(0);transform-origin:top;transition:transform .35s var(--ease)}
+  .svc:hover{background:var(--ink);z-index:2}
+  .svc:hover::before{transform:scaleY(1)}
+  .svc .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}
+  .svc .ic{width:48px;height:48px;color:var(--blue);transition:color .3s}
+  .svc .ic svg{width:100%;height:100%;stroke-width:1.4}
+  .svc .no{font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--grey-2);transition:color .3s}
+  .svc h3{font-size:1.22rem;font-weight:700;margin-bottom:16px;transition:color .3s}
+  .svc ul{list-style:none}
+  .svc ul li{font-size:.9rem;color:var(--grey);padding:5px 0 5px 18px;position:relative;transition:color .3s}
+  .svc ul li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;background:var(--blue)}
+  .svc:hover h3,.svc:hover .no{color:#fff}
+  .svc:hover ul li{color:rgba(255,255,255,.7)}
+  .svc:hover .ic{color:var(--blue-light)}
+
+  /* ---------------- INDUSTRIES ---------------- */
+  .industries{background:var(--ink);color:#fff;overflow:hidden}
+  .industries::before{
+    content:"";position:absolute;inset:0;opacity:.5;
+    background-image:linear-gradient(rgba(110,146,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(110,146,255,.05) 1px,transparent 1px);
+    background-size:54px 54px;mask-image:radial-gradient(ellipse 70% 70% at 80% 30%,#000,transparent 75%);
+  }
+  .industries .sec-head h2{color:#fff}
+  .industries .sec-num{color:var(--blue-light)}
+  .ind-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .ind{
+    border:1px solid rgba(255,255,255,.12);padding:34px 30px;
+    transition:border-color .3s,background .3s,transform .3s var(--ease);position:relative;overflow:hidden;
+  }
+  .ind:hover{border-color:transparent;background:var(--blue);transform:translateY(-4px)}
+  .ind .ic{width:44px;height:44px;color:var(--blue-light);margin-bottom:22px;transition:color .3s}
+  .ind:hover .ic{color:#fff}
+  .ind h3{font-size:1.3rem;font-weight:700;margin-bottom:12px}
+  .ind p{font-size:.92rem;color:rgba(255,255,255,.6);transition:color .3s}
+  .ind:hover p{color:rgba(255,255,255,.9)}
+  .ind .num{position:absolute;top:18px;right:22px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:rgba(255,255,255,.25)}
+
+  /* ---------------- WHY ---------------- */
+  .why{background:var(--white)}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 50px}
+  .why-item{border-top:2px solid var(--ink);padding-top:24px}
+  .why-item .ic{width:40px;height:40px;color:var(--blue);margin-bottom:18px}
+  .why-item h3{font-size:1.2rem;font-weight:700;margin-bottom:10px}
+  .why-item p{color:var(--grey);font-size:.95rem}
+
+  /* ---------------- VALUES ---------------- */
+  .values{background:var(--bg)}
+  .val-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .val{background:var(--white);padding:34px 24px;text-align:left;transition:background .3s,transform .3s var(--ease)}
+  .val .n{font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:var(--blue);letter-spacing:.16em;margin-bottom:18px}
+  .val h3{font-size:1.15rem;font-weight:700;margin-bottom:10px}
+  .val p{font-size:.86rem;color:var(--grey)}
+  .val:hover{background:var(--ink)}
+  .val:hover h3,.val:hover .n{color:#fff}
+  .val:hover .n{color:var(--amber)}
+  .val:hover p{color:rgba(255,255,255,.7)}
+
+  /* ---------------- CTA BAND ---------------- */
+  .ctaband{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+  .ctaband::before{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+    background-size:48px 48px;mask-image:linear-gradient(110deg,#000,transparent 70%);
+  }
+  .ctaband .inner{position:relative;z-index:2;display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center;padding:80px 0}
+  .ctaband h2{font-size:clamp(2rem,3.4vw,3rem);font-weight:800;text-transform:uppercase}
+  .ctaband p{color:rgba(255,255,255,.85);margin-top:18px;font-size:1.05rem;font-weight:300;max-width:560px}
+  .ctaband .acts{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+  @media(min-width:861px){.ctaband .acts{align-items:flex-end}}
+  .btn-amber{background:var(--amber);color:var(--ink)}
+  .btn-amber:hover{background:#fff;transform:translateY(-2px)}
+  .btn-white-out{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+  .btn-white-out:hover{box-shadow:inset 0 0 0 1.5px #fff;transform:translateY(-2px)}
+
+  /* ---------------- CONTACT ---------------- */
+  .contact{background:var(--ink);color:#fff}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:60px}
+  .contact-info .eyebrow{color:var(--blue-light)}
+  .contact-info .eyebrow::before{background:var(--blue-light)}
+  .contact-info h2{font-size:clamp(2rem,3.4vw,2.8rem);font-weight:800;text-transform:uppercase;margin:18px 0 36px}
+  .cinfo{border-top:1px solid rgba(255,255,255,.12)}
+  .cinfo .item{display:flex;gap:20px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .cinfo .item .ic{width:38px;height:38px;flex:none;color:var(--blue-light);display:grid;place-items:center;border:1px solid rgba(255,255,255,.18)}
+  .cinfo .item .ic svg{width:18px;height:18px}
+  .cinfo .item .k{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--grey-2);margin-bottom:5px}
+  .cinfo .item .v{font-size:.98rem;color:#fff;font-weight:500}
+  .cinfo .item .v a:hover{color:var(--blue-light)}
+
+  .qform{background:var(--white);color:var(--ink);padding:42px 38px;position:relative}
+  .qform .ftag{position:absolute;top:-13px;left:38px;background:var(--blue);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.2em;padding:6px 14px;text-transform:uppercase}
+  .qform h3{font-size:1.5rem;font-weight:800;text-transform:uppercase;margin-bottom:6px}
+  .qform .sub{color:var(--grey);font-size:.9rem;margin-bottom:26px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:8px}
+  .field input,.field select,.field textarea{
+    width:100%;padding:13px 14px;border:1.5px solid var(--line);background:var(--bg);
+    font-family:'IBM Plex Sans',sans-serif;font-size:.94rem;color:var(--ink);transition:border-color .25s,background .25s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue);background:#fff}
+  .field textarea{resize:vertical;min-height:96px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .qform .btn{width:100%;justify-content:center;clip-path:none;margin-top:6px}
+
+  /* ---------------- FOOTER ---------------- */
+  footer{background:#06080C;color:#fff;padding:70px 0 30px}
+  .foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:50px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .foot-brand .name{font-family:'Archivo',sans-serif;font-weight:800;font-size:1.25rem}
+  .foot-brand .tag{color:var(--grey-2);font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;margin-top:14px;line-height:2}
+  .foot-col h4{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--grey-2);margin-bottom:18px;font-weight:500}
+  .foot-col a{display:block;color:rgba(255,255,255,.72);font-size:.9rem;padding:6px 0;transition:color .2s,padding-left .2s}
+  .foot-col a:hover{color:var(--blue-light);padding-left:6px}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;flex-wrap:wrap;gap:14px}
+  .foot-bottom p{color:var(--grey-2);font-size:.82rem}
+  .socials{display:flex;gap:10px}
+  .socials a{width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.7);transition:.25s}
+  .socials a:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-2px)}
+  .socials a svg{width:17px;height:17px}
+
+  /* ---------------- REVEAL ---------------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+  .reveal.d4{transition-delay:.32s}.reveal.d5{transition-delay:.4s}
+
+  /* ---------------- RESPONSIVE ---------------- */
+  @media(max-width:1080px){
+    .svc-grid,.ind-grid,.why-grid{grid-template-columns:repeat(2,1fr)}
+    .val-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:860px){
+    .wrap{padding:0 22px}
+    .menu{
+      position:fixed;top:0;right:0;bottom:0;width:min(78vw,330px);background:var(--ink-2);
+      flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:40px;
+      transform:translateX(100%);transition:transform .4s var(--ease);z-index:90;box-shadow:-20px 0 60px rgba(0,0,0,.5);
+    }
+    .menu.open{transform:translateX(0)}
+    .menu a{font-size:1.1rem;padding:10px 0}
+    .menu .btn{margin-top:14px}
+    .hamburger{display:flex;z-index:95}
+    .hero-grid,.about-grid,.ctaband .inner,.contact-grid{grid-template-columns:1fr;gap:42px}
+    .ctaband .inner{padding:60px 0}
+    .sec{padding:80px 0}
+    .svc-grid,.ind-grid,.why-grid,.val-grid{grid-template-columns:1fr}
+    .hero{padding:140px 0 80px}
+    .about-visual{aspect-ratio:4/3}
+  }
+  @media(max-width:480px){
+    .row2{grid-template-columns:1fr}
+    .foot-top{grid-template-columns:1fr;gap:34px}
+    .hero-stats .row{padding:14px 16px}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#home" class="brand">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21 12 4l9 17"/><path d="M8 21l4-7 4 7"/></svg>
+      </span>
+      <span class="name">APEX<span>Supply &amp; Technical Services</span></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#services">Services</a>
+      <a href="#industries">Industries</a>
+      <a href="#why">Why Choose Us</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn btn-primary">Request a Quote</a>
+    </nav>
+    <button class="hamburger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow reveal">Industrial Solutions · Nigeria</span>
+      <h1 class="reveal d1">Industrial Supply, <em>Engineering Solutions</em> &amp; Technical Services You Can Trust</h1>
+      <p class="lead reveal d2">APEX Supply and Technical Services Ltd delivers industrial materials, engineering equipment, technical support, manpower solutions, construction services, facility management, and industrial consultancy to organizations across Nigeria.</p>
+      <div class="hero-cta reveal d3">
+        <a href="#contact" class="btn btn-primary btn-lg">Get a Quote
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#services" class="btn btn-ghost btn-lg">Our Services</a>
+      </div>
+    </div>
+    <div class="hero-panel reveal d3">
+      <div class="hero-stats">
+        <span class="panel-tag">Capabilities</span>
+        <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Industrial Supply Solutions</span></div>
+        <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Engineering &amp; Technical Services</span></div>
+        <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Procurement &amp; Logistics</span></div>
+        <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Construction &amp; Facility Management</span></div>
+        <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Manpower &amp; Outsourcing Solutions</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-marquee">
+    <div class="marquee-track">
+      <span>Industrial Supply</span><span>Engineering Services</span><span>Procurement</span><span>Fabrication</span><span>Construction</span><span>Facility Management</span><span>Logistics</span>
+      <span>Industrial Supply</span><span>Engineering Services</span><span>Procurement</span><span>Fabrication</span><span>Construction</span><span>Facility Management</span><span>Logistics</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-visual reveal">
+      <div class="core">
+        <svg viewBox="0 0 200 200" fill="none" stroke="#6E92FF" stroke-width="1.3">
+          <circle cx="100" cy="100" r="34"/><circle cx="100" cy="100" r="14" fill="#1B4FE5" stroke="none"/>
+          <g stroke="#6E92FF">
+            <path d="M100 66V40M100 134v26M66 100H40M134 100h26M76 76 58 58M124 76l18-18M76 124l-18 18M124 124l18 18"/>
+          </g>
+          <circle cx="100" cy="40" r="6"/><circle cx="100" cy="160" r="6"/><circle cx="40" cy="100" r="6"/><circle cx="160" cy="100" r="6"/>
+          <rect x="50" y="50" width="100" height="100" stroke="rgba(110,146,255,.35)"/>
+        </svg>
+      </div>
+      <div class="badge">
+        <div class="b"><div class="n">9+</div><div class="l">Service Divisions</div></div>
+        <div class="b"><div class="n">6</div><div class="l">Industries Served</div></div>
+        <div class="b"><div class="n">NG</div><div class="l">Nationwide Reach</div></div>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="eyebrow reveal">About The Company</span>
+      <h2 class="reveal d1" style="font-size:clamp(1.9rem,3.4vw,2.8rem);text-transform:uppercase;margin:18px 0 28px">A Dependable Partner For Industrial Operations</h2>
+      <p class="reveal d2">APEX Supply and Technical Services Ltd is a Nigerian company dedicated to providing <strong>industrial supply solutions</strong>, engineering support services, technical consultancy, procurement, construction, logistics, and facility management services.</p>
+      <p class="reveal d2">We partner with industries, organizations, and businesses to deliver reliable products, skilled manpower, technical expertise, and innovative solutions that improve operational efficiency and project success.</p>
+      <p class="reveal d3">Our commitment to <strong>quality, professionalism, and timely delivery</strong> has positioned us as a dependable partner for industrial and commercial operations throughout Nigeria.</p>
+      <div class="about-points reveal d4">
+        <span class="chip">Quality Assured</span>
+        <span class="chip">Timely Delivery</span>
+        <span class="chip">End-to-End Solutions</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">02 — What We Do</span>
+      <span class="eyebrow" style="margin-top:14px">Our Services</span>
+      <h2>Comprehensive Industrial &amp; Engineering Solutions</h2>
+    </div>
+    <div class="svc-grid">
+      <!-- 01 -->
+      <div class="svc reveal">
+        <div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></div><span class="no">01</span></div>
+        <h3>Industrial Supply &amp; Distribution</h3>
+        <ul><li>Industrial materials</li><li>Engineering equipment</li><li>Mechanical components</li><li>Electrical materials</li><li>Spare parts &amp; consumables</li></ul>
+      </div>
+      <!-- 02 -->
+      <div class="svc reveal d1">
+        <div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><span class="no">02</span></div>
+        <h3>Technical &amp; Engineering Services</h3>
+        <ul><li>Equipment installation</li><li>Preventive maintenance</li><li>Corrective maintenance &amp; repairs</li><li>Technical inspections</li><li>Engineering support services</li></ul>
+      </div>
+      <!-- 03 -->
+      <div class="svc reveal d2">
+        <div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><span class="no">03</span></div>
+        <h3>Procurement &amp; Industrial Sourcing</h3>
+        <ul><li>Engineering tools</li><li>Industrial machinery</li><li>Technical equipment</li><li>Safety materials</li><li>Specialized industrial products</li></ul>
+      </div>
+      <!-- 04 -->
+      <div class="svc reveal">
+        <div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><span class="no">04</span></div>
+        <h3>Manpower &amp; Outsourcing</h3>
+        <ul><li>Technical personnel</li><li>Skilled labor</li><li>Engineering professionals</li><li>Industrial support teams</li><li>Project-based staffing</li></ul>
+      </div>
+      <!-- 05 -->
+      <div class="svc reveal d1">
+        <div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div><span class="no">05</span></div>
+        <h3>Industrial Projects &amp; Consultancy</h3>
+        <ul><li>Industrial project execution</li><li>Technical consultancy</li><li>Engineering solutions</li><li>Operational improvement strategies</li><li>Project management support</li></ul>
+      </div>
+      <!-- 06 -->
+      <div class="svc reveal d2">
+        <div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><span class="no">06</span></div>
+        <h3>Logistics &amp; Support Services</h3>
+        <ul><li>Industrial logistics</li><li>Material handling support</li><li>Procurement logistics</li><li>Supply chain coordination</li><li>Operational support services</li></ul>
+      </div>
+      <!-- 07 -->
+      <div class="svc reveal">
+        <div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V8l5 3V8l5 3V6l6 4v10"/></svg></div><span class="no">07</span></div>
+        <h3>Manufacturing &amp; Fabrication</h3>
+        <ul><li>Production of industrial materials</li><li>Fabrication services</li><li>Component manufacturing</li><li>Equipment assembly</li><li>Industrial processing solutions</li></ul>
+      </div>
+      <!-- 08 -->
+      <div class="svc reveal d1">
+        <div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg></div><span class="no">08</span></div>
+        <h3>Construction &amp; Real Estate</h3>
+        <ul><li>Property development</li><li>Construction projects</li><li>Renovation works</li><li>Industrial facility construction</li><li>Commercial property solutions</li></ul>
+      </div>
+      <!-- 09 -->
+      <div class="svc reveal d2">
+        <div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><span class="no">09</span></div>
+        <h3>Facility Management</h3>
+        <ul><li>Facility maintenance</li><li>Building management</li><li>Technical facility support</li><li>Property management</li><li>Operational maintenance services</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="sec industries" id="industries">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">03 — Sectors</span>
+      <span class="eyebrow" style="margin-top:14px;color:var(--blue-light)">Industries We Serve</span>
+      <h2>Supporting Diverse Industries</h2>
+    </div>
+    <div class="ind-grid">
+      <div class="ind reveal"><span class="num">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22V11l5-3 5 3v11M12 22V8l5-3 5 3v14M2 22h20M6 14v.01M9 17v.01"/></svg></div><h3>Oil &amp; Gas</h3><p>Reliable supply and technical support solutions for upstream and downstream operations.</p></div>
+      <div class="ind reveal d1"><span class="num">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20V9l-6 3V9l-6 3V6L4 9v11z"/><path d="M6 20v-4M10 20v-4M14 20v-4M18 20v-4"/></svg></div><h3>Manufacturing</h3><p>Equipment supply, maintenance, and production support services.</p></div>
+      <div class="ind reveal d2"><span class="num">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V8l6-4 6 4v13"/><path d="M10 21v-5h4v5"/></svg></div><h3>Construction</h3><p>Engineering materials, project support, and technical manpower solutions.</p></div>
+      <div class="ind reveal"><span class="num">04</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 9h.01M9 13h.01M9 17h.01M15 9h.01M15 13h.01M15 17h.01"/></svg></div><h3>Commercial Facilities</h3><p>Facility management and operational maintenance services.</p></div>
+      <div class="ind reveal d1"><span class="num">05</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V11l7-5 7 5v10"/><path d="M9 21v-6h6v6M12 3v3"/></svg></div><h3>Government &amp; Public Sector</h3><p>Procurement, logistics, and technical support solutions.</p></div>
+      <div class="ind reveal d2"><span class="num">06</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M5 12a7 7 0 0 0 14 0M12 19v3"/></svg></div><h3>Industrial Plants</h3><p>Engineering support, spare parts supply, maintenance, and technical consultancy.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec why" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">04 — The Difference</span>
+      <span class="eyebrow" style="margin-top:14px">Why Choose Us</span>
+      <h2>Why Businesses Choose APEX</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V5z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Industry Expertise</h3><p>Experienced professionals with technical and engineering knowledge.</p></div>
+      <div class="why-item reveal d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>Reliable Supply Chain</h3><p>Efficient sourcing and timely delivery of industrial materials and equipment.</p></div>
+      <div class="why-item reveal d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg></div><h3>Quality Assurance</h3><p>Commitment to quality products and professional service delivery.</p></div>
+      <div class="why-item reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5.5 21a8.5 8.5 0 0 1 13 0"/></svg></div><h3>Customer-Focused Approach</h3><p>Tailored solutions designed around client needs and project requirements.</p></div>
+      <div class="why-item reveal d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div><h3>End-to-End Solutions</h3><p>From procurement to installation, maintenance, and facility management.</p></div>
+      <div class="why-item reveal d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Safety &amp; Compliance</h3><p>Adherence to industry standards and operational best practices.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="sec values" id="values">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">05 — What Drives Us</span>
+      <span class="eyebrow" style="margin-top:14px">Company Values</span>
+      <h2>Our Core Values</h2>
+    </div>
+    <div class="val-grid">
+      <div class="val reveal"><div class="n">V/01</div><h3>Integrity</h3><p>We conduct business with honesty, transparency, and accountability.</p></div>
+      <div class="val reveal d1"><div class="n">V/02</div><h3>Excellence</h3><p>We strive for superior service and operational excellence.</p></div>
+      <div class="val reveal d2"><div class="n">V/03</div><h3>Innovation</h3><p>We continuously seek better and more efficient solutions.</p></div>
+      <div class="val reveal d3"><div class="n">V/04</div><h3>Reliability</h3><p>Clients can depend on us for consistent performance and results.</p></div>
+      <div class="val reveal d4"><div class="n">V/05</div><h3>Safety</h3><p>Safety remains a priority in every project and service we deliver.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="hazard"></div>
+<section class="ctaband">
+  <div class="wrap inner">
+    <div class="reveal">
+      <span class="mono" style="color:rgba(255,255,255,.7)">Ready When You Are</span>
+      <h2 style="margin-top:14px">Let's Support Your Next Project</h2>
+      <p>Whether you require industrial supplies, engineering support, technical manpower, construction services, or facility management solutions, APEX is ready to help.</p>
+    </div>
+    <div class="acts reveal d1">
+      <a href="#contact" class="btn btn-amber btn-lg">Request a Consultation
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#contact" class="btn btn-white-out btn-lg">Contact Us Today</a>
+    </div>
+  </div>
+</section>
+<div class="hazard"></div>
+
+<!-- CONTACT -->
+<section class="sec contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <span class="sec-num" style="color:var(--blue-light)">06 — Get In Touch</span>
+      <span class="eyebrow" style="margin-top:14px">Contact Information</span>
+      <h2>Let's Build Something Reliable</h2>
+      <div class="cinfo">
+        <div class="item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5.5 21a8.5 8.5 0 0 1 13 0"/></svg></div>
+          <div><div class="k">Contact Person</div><div class="v">Anametemfiok William Anam</div></div>
+        </div>
+        <div class="item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="k">Address</div><div class="v">17 Ojo Peters Victory Estate, Ago Palace, Lagos State, Nigeria</div></div>
+        </div>
+        <div class="item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></div>
+          <div><div class="k">Email</div><div class="v"><a href="mailto:info@apexsupplytechnical.com">info@apexsupplytechnical.com</a></div></div>
+        </div>
+        <div class="item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><div class="k">Phone</div><div class="v">+234 XXX XXX XXXX</div></div>
+        </div>
+        <div class="item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div><div class="k">Business Hours</div><div class="v">Monday – Friday · 8:00 AM – 5:00 PM</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qform reveal d1">
+      <span class="ftag">Request a Quote</span>
+      <h3>Start Your Request</h3>
+      <p class="sub">Tell us what you need and our team will respond promptly.</p>
+      <div class="row2">
+        <div class="field"><label for="f-name">Full Name</label><input id="f-name" type="text" placeholder="Your name"></div>
+        <div class="field"><label for="f-company">Company</label><input id="f-company" type="text" placeholder="Company name"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" placeholder="you@company.com"></div>
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" type="tel" placeholder="+234 ..."></div>
+      </div>
+      <div class="field"><label for="f-service">Service Required</label>
+        <select id="f-service">
+          <option>Industrial Supply &amp; Distribution</option>
+          <option>Technical &amp; Engineering Services</option>
+          <option>Procurement &amp; Sourcing</option>
+          <option>Manpower &amp; Outsourcing</option>
+          <option>Projects &amp; Consultancy</option>
+          <option>Logistics &amp; Support</option>
+          <option>Manufacturing &amp; Fabrication</option>
+          <option>Construction &amp; Real Estate</option>
+          <option>Facility Management</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-msg">Project Details</label><textarea id="f-msg" placeholder="Describe your requirements..."></textarea></div>
+      <button class="btn btn-primary" id="sendBtn">Submit Request
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="name">APEX Supply and Technical Services Ltd</div>
+        <div class="tag">Industrial Supply · Engineering Solutions · Technical Services<br>Construction · Facility Management</div>
+      </div>
+      <div class="foot-col">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#industries">Industries</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Get In Touch</h4>
+        <a href="mailto:info@apexsupplytechnical.com">info@apexsupplytechnical.com</a>
+        <a href="#contact">+234 XXX XXX XXXX</a>
+        <a href="#contact">Lagos State, Nigeria</a>
+        <a href="#contact" style="color:var(--blue-light)">Request a Quote →</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 APEX Supply and Technical Services Ltd. All Rights Reserved.</p>
+      <div class="socials">
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 17V9.99H6.06V17h2.28zM7.2 8.7a1.32 1.32 0 1 0 0-2.64 1.32 1.32 0 0 0 0 2.64zM18 17v-3.84c0-2.05-.44-3.63-2.84-3.63-1.15 0-1.93.63-2.25 1.23h-.03V9.99H10.7V17h2.28v-3.47c0-.92.17-1.8 1.3-1.8 1.12 0 1.14 1.05 1.14 1.86V17H18z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header scroll state
+  const hdr = document.getElementById('hdr');
+  const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    menu.classList.toggle('open');
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    burger.classList.remove('open'); menu.classList.remove('open');
+  }));
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Quote form -> mailto
+  document.getElementById('sendBtn').addEventListener('click', () => {
+    const g = id => document.getElementById(id).value.trim();
+    const subject = encodeURIComponent('Quote Request — ' + (g('f-company') || g('f-name') || 'New Enquiry'));
+    const body = encodeURIComponent(
+      'Name: ' + g('f-name') +
+      '\nCompany: ' + g('f-company') +
+      '\nEmail: ' + g('f-email') +
+      '\nPhone: ' + g('f-phone') +
+      '\nService Required: ' + document.getElementById('f-service').value +
+      '\n\nDetails:\n' + g('f-msg')
+    );
+    window.location.href = 'mailto:info@apexsupplytechnical.com?subject=' + subject + '&body=' + body;
+  });
+</script>
+</body>
+</html>
