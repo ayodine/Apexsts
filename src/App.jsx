@@ -116,7 +116,7 @@ export default function App() {
               Industrial Supply, <em>Engineering Solutions</em> &amp; Technical Services You Can Trust
             </h1>
             <p className="lead reveal d2">
-              APEX Supply and Technical Services Ltd delivers industrial materials, engineering equipment, technical support, manpower solutions, construction services, facility management, and industrial consultancy to organizations across Nigeria.
+              APEX delivers industrial materials, engineering equipment, and technical support to organizations across Nigeria — from procurement through to facility management.
             </p>
             <div className="hero-cta reveal d3">
               <a href="#contact" className="btn btn-primary btn-lg">
@@ -131,44 +131,31 @@ export default function App() {
           <div className="hero-panel reveal d3">
             <div className="hero-stats">
               <span className="panel-tag">Capabilities</span>
+              <span className="crosshair" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <line x1="10" y1="0" x2="10" y2="20" stroke="rgba(245,180,50,0.5)" strokeWidth="1"/>
+                  <line x1="0" y1="10" x2="20" y2="10" stroke="rgba(245,180,50,0.5)" strokeWidth="1"/>
+                  <circle cx="10" cy="10" r="3" stroke="rgba(245,180,50,0.5)" strokeWidth="1"/>
+                </svg>
+              </span>
               <div className="row">
-                <span className="tick">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M20 6 9 17l-5-5"/>
-                  </svg>
-                </span>
+                <span className="row-num">01</span>
                 <span>Industrial Supply Solutions</span>
               </div>
               <div className="row">
-                <span className="tick">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M20 6 9 17l-5-5"/>
-                  </svg>
-                </span>
+                <span className="row-num">02</span>
                 <span>Engineering &amp; Technical Services</span>
               </div>
               <div className="row">
-                <span className="tick">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M20 6 9 17l-5-5"/>
-                  </svg>
-                </span>
+                <span className="row-num">03</span>
                 <span>Procurement &amp; Logistics</span>
               </div>
               <div className="row">
-                <span className="tick">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M20 6 9 17l-5-5"/>
-                  </svg>
-                </span>
+                <span className="row-num">04</span>
                 <span>Construction &amp; Facility Management</span>
               </div>
               <div className="row">
-                <span className="tick">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M20 6 9 17l-5-5"/>
-                  </svg>
-                </span>
+                <span className="row-num">05</span>
                 <span>Manpower &amp; Outsourcing Solutions</span>
               </div>
             </div>
