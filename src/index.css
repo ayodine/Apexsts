@@ -451,7 +451,7 @@ header.scrolled {
   color: #ffffff;
 }
 
-.hero-stats .row-num {
+.hero-stats .row .row-num {
   font-family: 'IBM Plex Mono', monospace;
   font-size: .64rem;
   font-weight: 600;
