@@ -353,19 +353,6 @@ header.scrolled {
   mask-image: radial-gradient(ellipse 90% 80% at 75% 20%, #000 35%, transparent 80%);
 }
 
-.hero::after {
-  /* gold radial glow */
-  content: "";
-  position: absolute;
-  top: -20%;
-  right: -10%;
-  width: 780px;
-  height: 780px;
-  background: radial-gradient(circle, rgba(245, 180, 50, 0.22), transparent 62%);
-  filter: blur(25px);
-  pointer-events: none;
-}
-
 .hero-grid {
   position: relative;
   z-index: 2;
