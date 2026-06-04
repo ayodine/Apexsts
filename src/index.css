@@ -438,33 +438,35 @@ header.scrolled {
   align-items: center;
   gap: 14px;
   padding: 18px 20px;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
 }
 
 .hero-stats .row:last-child {
   border-bottom: none;
 }
 
-.hero-stats .tick {
-  width: 30px;
-  height: 30px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  background: rgba(245, 180, 50, 0.15);
-  color: var(--brand-black);
-  border-radius: 2px;
-}
-
-.hero-stats .tick svg {
-  width: 16px;
-  height: 16px;
-}
-
 .hero-stats .row span {
   font-size: .92rem;
   font-weight: 600;
-  color: var(--brand-black);
+  color: #ffffff;
+}
+
+.hero-stats .row-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .64rem;
+  font-weight: 600;
+  color: var(--brand-gold);
+  letter-spacing: .12em;
+  flex: none;
+  width: 24px;
+}
+
+.hero-stats .crosshair {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .panel-tag {
