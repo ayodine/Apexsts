@@ -467,6 +467,7 @@ header.scrolled {
   right: 14px;
   z-index: 2;
   pointer-events: none;
+  color: rgba(245, 180, 50, 0.5);
 }
 
 .panel-tag {

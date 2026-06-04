@@ -133,9 +133,9 @@ export default function App() {
               <span className="panel-tag">Capabilities</span>
               <span className="crosshair" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                  <line x1="10" y1="0" x2="10" y2="20" stroke="rgba(245,180,50,0.5)" strokeWidth="1"/>
-                  <line x1="0" y1="10" x2="20" y2="10" stroke="rgba(245,180,50,0.5)" strokeWidth="1"/>
-                  <circle cx="10" cy="10" r="3" stroke="rgba(245,180,50,0.5)" strokeWidth="1"/>
+                  <line x1="10" y1="0" x2="10" y2="20" stroke="currentColor" strokeWidth="1"/>
+                  <line x1="0" y1="10" x2="20" y2="10" stroke="currentColor" strokeWidth="1"/>
+                  <circle cx="10" cy="10" r="3" stroke="currentColor" strokeWidth="1"/>
                 </svg>
               </span>
               <div className="row">
