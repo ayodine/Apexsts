@@ -113,7 +113,7 @@ export default function App() {
           <div>
             <span className="eyebrow reveal">Industrial Solutions · Nigeria</span>
             <h1 className="reveal d1">
-              Industrial Supply, <em>Engineering Solutions</em> &amp; Technical Services You Can Trust
+              Industrial Supply, Engineering Solutions &amp; Technical Services You Can Trust
             </h1>
             <p className="lead reveal d2">
               APEX delivers industrial materials, engineering equipment, and technical support to organizations across Nigeria — from procurement through to facility management.

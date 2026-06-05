@@ -380,24 +380,22 @@ header.scrolled {
   z-index: 1;
 }
 
-.hero h1 em::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 6px;
-  width: 100%;
-  height: 12px;
-  background: var(--brand-gold);
-  z-index: -1;
-  transform: skewX(-6deg);
-}
-
 .hero p.lead {
   font-size: 1.12rem;
   color: var(--text-secondary);
   max-width: 620px;
   font-weight: 400;
   margin-bottom: 24px;
+  text-align: justify;
+}
+
+.hero p.lead::before {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: var(--brand-gold);
+  margin-bottom: 20px;
 }
 
 .hero-cta {
@@ -638,6 +636,7 @@ section {
   color: var(--text-secondary);
   font-size: 1.04rem;
   margin-bottom: 20px;
+  text-align: justify;
 }
 
 .about-text p strong {
